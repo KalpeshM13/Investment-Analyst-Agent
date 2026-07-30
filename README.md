@@ -40,7 +40,7 @@ The agent operates under a strict, structured research framework:
 *   **Structure:** Semantic HTML5 layout.
 *   **Styling:** Modern Vanilla CSS3 featuring:
     *   **Glassmorphic Cards** and vibrant fluid background blobs.
-    *   **Dark & Light Theme Toggle** with theme memory using `localStorage` to prevent visual flashes.
+    *   **Dark & Light Theme Toggle** with automated system preference detection (via `prefers-color-scheme` media query) and theme memory using `localStorage`.
     *   **Intersection Observer API** for smooth on-scroll fade-in transitions.
     *   **Fully Responsive Grid Layouts** optimized for both desktop and mobile viewing.
 *   **Integration:** Dynamically loaded **IBM Watsonx Orchestrate Chat Widget** initialized asynchronously.
@@ -74,9 +74,5 @@ If you deploy this landing page using **GitHub Pages** (or run it locally) and t
 *   **Enhanced Tracking Protection (ETP) / Ad Blockers:**
     Browsers (such as Firefox, Brave, and Safari) or content-blocking extensions (like uBlock Origin) often block the third-party IBM Cloud script (`au-syd.watson-orchestrate.cloud.ibm.com`) because it is loaded from a different domain.
     *   **Solution:** Click the **Shield icon** in the browser's address bar and toggle **Enhanced Tracking Protection** to **OFF** for this website (or pause your ad blocker).
-*   **Missing Root Container in HTML:**
-    The configuration script in `index.html` expects a container matching the `rootElementID` (which defaults to `"root"`).
-    *   **Solution:** Ensure `<div id="root"></div>` exists in the `<body>` of your `index.html` so the widget loader can mount successfully.
-
-
+    
 ---
