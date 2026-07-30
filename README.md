@@ -65,3 +65,18 @@ Since the project is a standalone web application, you can run it in a few simpl
 Simply double-click the `index.html` file to open it directly in any modern web browser.
 
 ---
+
+## ⚠️ Troubleshooting & Browser Settings
+
+### Agent Pop-up Not Visible?
+If you deploy this landing page using **GitHub Pages** (or run it locally) and the IBM Watsonx Orchestrate agent pop-up is not visible, check the following:
+
+*   **Enhanced Tracking Protection (ETP) / Ad Blockers:**
+    Browsers (such as Firefox, Brave, and Safari) or content-blocking extensions (like uBlock Origin) often block the third-party IBM Cloud script (`au-syd.watson-orchestrate.cloud.ibm.com`) because it is loaded from a different domain.
+    *   **Solution:** Click the **Shield icon** in the browser's address bar and toggle **Enhanced Tracking Protection** to **OFF** for this website (or pause your ad blocker).
+*   **Missing Root Container in HTML:**
+    The configuration script in `index.html` expects a container matching the `rootElementID` (which defaults to `"root"`).
+    *   **Solution:** Ensure `<div id="root"></div>` exists in the `<body>` of your `index.html` so the widget loader can mount successfully.
+
+
+---
