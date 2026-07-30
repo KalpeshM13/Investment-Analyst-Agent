@@ -1,940 +1,964 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Investment Analyst AI</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-:root {
-  --bg-color: #07121f;
-  --text-color: #ffffff;
-  --text-secondary: #9ca3af;
-  --nav-bg: rgba(8, 15, 28, 0.65);
-  --nav-border: rgba(255, 255, 255, 0.05);
-  --nav-link: #ffffff;
-  --blob-gradient-1: radial-gradient(circle, rgba(29, 78, 216, 0.25), transparent 70%);
-  --blob-gradient-2: radial-gradient(circle, rgba(22, 163, 74, 0.2), transparent 70%);
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --box-bg: rgba(255, 255, 255, 0.05);
-  --box-border: rgba(255, 255, 255, 0.06);
-  --box-hover-border: #22c55e;
-  --box-text: #d1d5db;
-  --step-bg: #0f172a;
-  --step-border: #22c55e;
-  --step-text: #cbd5e1;
-  --hero-text: #c9d1d9;
-  --secondary-btn-border: #3b82f6;
-  --secondary-btn-text: #ffffff;
-  --secondary-btn-hover-bg: #3b82f6;
-  --secondary-btn-hover-text: #ffffff;
-  --footer-border: rgba(255, 255, 255, 0.05);
-  --footer-text: #94a3b8;
-  --theme-btn-bg: rgba(255, 255, 255, 0.06);
-  --theme-btn-hover-bg: rgba(255, 255, 255, 0.12);
-}
-
-body.light-theme {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --text-secondary: #475569;
-  --nav-bg: rgba(248, 250, 252, 0.75);
-  --nav-border: rgba(15, 23, 42, 0.08);
-  --nav-link: #0f172a;
-  --blob-gradient-1: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
-  --blob-gradient-2: radial-gradient(circle, rgba(34, 197, 94, 0.12), transparent 70%);
-  --card-bg: rgba(255, 255, 255, 0.7);
-  --card-border: rgba(15, 23, 42, 0.08);
-  --box-bg: rgba(255, 255, 255, 0.75);
-  --box-border: rgba(15, 23, 42, 0.06);
-  --box-hover-border: #22c55e;
-  --box-text: #334155;
-  --step-bg: #ffffff;
-  --step-border: #22c55e;
-  --step-text: #334155;
-  --hero-text: #334155;
-  --secondary-btn-border: #3b82f6;
-  --secondary-btn-text: #3b82f6;
-  --secondary-btn-hover-bg: #3b82f6;
-  --secondary-btn-hover-text: #ffffff;
-  --footer-border: rgba(15, 23, 42, 0.08);
-  --footer-text: #64748b;
-  --theme-btn-bg: rgba(15, 23, 42, 0.05);
-  --theme-btn-hover-bg: rgba(15, 23, 42, 0.1);
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Inter',sans-serif;
-scroll-behavior:smooth;
-}
-
-body{
-background: var(--bg-color);
-color: var(--text-color);
-overflow-x:hidden;
-transition: background 0.3s ease, color 0.3s ease;
-}
-
-/* Background */
-
-body::before{
-content:"";
-position:fixed;
-width:1200px;
-height:1200px;
-background: var(--blob-gradient-1);
-top:-350px;
-left:-300px;
-z-index:-2;
-animation:move1 15s infinite alternate;
-transition: background 0.3s ease;
-}
-
-body::after{
-content:"";
-position:fixed;
-width:900px;
-height:900px;
-background: var(--blob-gradient-2);
-bottom:-250px;
-right:-200px;
-z-index:-2;
-animation:move2 18s infinite alternate;
-transition: background 0.3s ease;
-}
-
-@keyframes move1{
-from{transform:translate(0,0);}
-to{transform:translate(120px,120px);}
-}
-
-@keyframes move2{
-from{transform:translate(0,0);}
-to{transform:translate(-100px,-80px);}
-}
-
-nav{
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:25px 8%;
-position:sticky;
-top:0;
-backdrop-filter:blur(20px);
-background: var(--nav-bg);
-z-index:100;
-border-bottom:1px solid var(--nav-border);
-transition: background 0.3s ease, border-bottom 0.3s ease;
-
-}
-
-.logo{
-
-font-size:26px;
-font-weight:800;
-color:#22c55e;
-
-}
-
-.nav-right{
-display:flex;
-align-items:center;
-gap:30px;
-}
-
-nav ul{
-
-display:flex;
-gap:30px;
-list-style:none;
-align-items:center;
-
-}
-
-nav a{
-
-color: var(--nav-link);
-text-decoration:none;
-transition:.3s;
-
-}
-
-nav a:hover{
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Investment Analyst AI</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #07121f;
+      --text-color: #ffffff;
+      --text-secondary: #9ca3af;
+      --nav-bg: rgba(8, 15, 28, 0.65);
+      --nav-border: rgba(255, 255, 255, 0.05);
+      --nav-link: #ffffff;
+      --blob-gradient-1: radial-gradient(circle, rgba(29, 78, 216, 0.25), transparent 70%);
+      --blob-gradient-2: radial-gradient(circle, rgba(22, 163, 74, 0.2), transparent 70%);
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --box-bg: rgba(255, 255, 255, 0.05);
+      --box-border: rgba(255, 255, 255, 0.06);
+      --box-hover-border: #22c55e;
+      --box-text: #d1d5db;
+      --step-bg: #0f172a;
+      --step-border: #22c55e;
+      --step-text: #cbd5e1;
+      --hero-text: #c9d1d9;
+      --secondary-btn-border: #3b82f6;
+      --secondary-btn-text: #ffffff;
+      --secondary-btn-hover-bg: #3b82f6;
+      --secondary-btn-hover-text: #ffffff;
+      --footer-border: rgba(255, 255, 255, 0.05);
+      --footer-text: #94a3b8;
+      --theme-btn-bg: rgba(255, 255, 255, 0.06);
+      --theme-btn-hover-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    body.light-theme {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --text-secondary: #475569;
+      --nav-bg: rgba(248, 250, 252, 0.75);
+      --nav-border: rgba(15, 23, 42, 0.08);
+      --nav-link: #0f172a;
+      --blob-gradient-1: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
+      --blob-gradient-2: radial-gradient(circle, rgba(34, 197, 94, 0.12), transparent 70%);
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --box-bg: rgba(255, 255, 255, 0.75);
+      --box-border: rgba(15, 23, 42, 0.06);
+      --box-hover-border: #22c55e;
+      --box-text: #334155;
+      --step-bg: #ffffff;
+      --step-border: #22c55e;
+      --step-text: #334155;
+      --hero-text: #334155;
+      --secondary-btn-border: #3b82f6;
+      --secondary-btn-text: #3b82f6;
+      --secondary-btn-hover-bg: #3b82f6;
+      --secondary-btn-hover-text: #ffffff;
+      --footer-border: rgba(15, 23, 42, 0.08);
+      --footer-text: #64748b;
+      --theme-btn-bg: rgba(15, 23, 42, 0.05);
+      --theme-btn-hover-bg: rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Background */
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 1200px;
+      height: 1200px;
+      background: var(--blob-gradient-1);
+      top: -350px;
+      left: -300px;
+      z-index: -2;
+      animation: move1 15s infinite alternate;
+      transition: background 0.3s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 900px;
+      height: 900px;
+      background: var(--blob-gradient-2);
+      bottom: -250px;
+      right: -200px;
+      z-index: -2;
+      animation: move2 18s infinite alternate;
+      transition: background 0.3s ease;
+    }
+
+    @keyframes move1 {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(120px, 120px);
+      }
+    }
+
+    @keyframes move2 {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(-100px, -80px);
+      }
+    }
+
+    nav {
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(20px);
+      background: var(--nav-bg);
+      z-index: 100;
+      border-bottom: 1px solid var(--nav-border);
+      transition: background 0.3s ease, border-bottom 0.3s ease;
+
+    }
+
+    .logo {
+
+      font-size: 26px;
+      font-weight: 800;
+      color: #22c55e;
+
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav ul {
+
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
 
-color:#22c55e;
+    }
 
-}
+    nav a {
 
-.theme-toggle-btn {
-  background: var(--theme-btn-bg);
-  border: 1px solid var(--nav-border);
-  color: var(--text-color);
-  cursor: pointer;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  padding: 0;
-}
+      color: var(--nav-link);
+      text-decoration: none;
+      transition: .3s;
 
-.theme-toggle-btn:hover {
-  background: var(--theme-btn-hover-bg);
-  transform: scale(1.05);
-}
+    }
 
-.theme-toggle-btn svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  transition: transform 0.5s ease;
-}
+    nav a:hover {
 
-body.light-theme .sun-icon {
-  display: none;
-}
-body.light-theme .moon-icon {
-  display: block;
-}
-body:not(.light-theme) .sun-icon {
-  display: block;
-}
-body:not(.light-theme) .moon-icon {
-  display: none;
-}
+      color: #22c55e;
 
-/* HERO */
+    }
 
-.hero{
+    .theme-toggle-btn {
+      background: var(--theme-btn-bg);
+      border: 1px solid var(--nav-border);
+      color: var(--text-color);
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
 
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:90px 8%;
-min-height:90vh;
-gap:70px;
+    .theme-toggle-btn:hover {
+      background: var(--theme-btn-hover-bg);
+      transform: scale(1.05);
+    }
 
-}
+    .theme-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      transition: transform 0.5s ease;
+    }
 
-.hero-left{
+    body.light-theme .sun-icon {
+      display: none;
+    }
 
-flex:1;
+    body.light-theme .moon-icon {
+      display: block;
+    }
 
-}
+    body:not(.light-theme) .sun-icon {
+      display: block;
+    }
 
-.hero-left h1{
+    body:not(.light-theme) .moon-icon {
+      display: none;
+    }
 
-font-size:65px;
-line-height:1.05;
-margin-bottom:25px;
+    /* HERO */
 
-}
+    .hero {
 
-.gradient{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 90px 8%;
+      min-height: 90vh;
+      gap: 70px;
 
-background:linear-gradient(90deg,#22c55e,#3b82f6);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
+    }
 
-}
+    .hero-left {
 
-.hero-left p{
+      flex: 1;
 
-font-size:19px;
-color: var(--hero-text);
-line-height:1.8;
-margin-bottom:35px;
-transition: color 0.3s ease;
+    }
 
-}
+    .hero-left h1 {
 
-.buttons{
+      font-size: 65px;
+      line-height: 1.05;
+      margin-bottom: 25px;
 
-display:flex;
-gap:20px;
-flex-wrap:wrap;
+    }
 
-}
+    .gradient {
 
-.btn{
+      background: linear-gradient(90deg, #22c55e, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
 
-padding:16px 34px;
-border-radius:12px;
-text-decoration:none;
-font-weight:700;
-transition:.35s;
+    }
 
-}
+    .hero-left p {
 
-.primary{
+      font-size: 19px;
+      color: var(--hero-text);
+      line-height: 1.8;
+      margin-bottom: 35px;
+      transition: color 0.3s ease;
 
-background:#22c55e;
-color:black;
+    }
 
-}
+    .buttons {
 
-.primary:hover{
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
 
-transform:translateY(-4px);
+    }
 
-}
+    .btn {
 
-.secondary{
+      padding: 16px 34px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .35s;
 
-border:1px solid var(--secondary-btn-border);
-color: var(--secondary-btn-text);
-background: transparent;
-transition: .35s ease;
+    }
 
-}
+    .primary {
 
-.secondary:hover{
+      background: #22c55e;
+      color: black;
 
-background: var(--secondary-btn-hover-bg);
-color: var(--secondary-btn-hover-text);
+    }
 
-}
+    .primary:hover {
 
-.hero-right{
+      transform: translateY(-4px);
 
-flex:1;
+    }
 
-}
+    .secondary {
 
-.card{
+      border: 1px solid var(--secondary-btn-border);
+      color: var(--secondary-btn-text);
+      background: transparent;
+      transition: .35s ease;
 
-background: var(--card-bg);
-backdrop-filter:blur(16px);
-padding:30px;
-border-radius:22px;
-border:1px solid var(--card-border);
-transition: background 0.3s ease, border-color 0.3s ease;
+    }
 
-}
+    .secondary:hover {
 
-.metric{
+      background: var(--secondary-btn-hover-bg);
+      color: var(--secondary-btn-hover-text);
 
-display:flex;
-justify-content:space-between;
-padding:15px 0;
-border-bottom:1px solid var(--card-border);
-transition: border-bottom 0.3s ease;
+    }
 
-}
+    .hero-right {
 
-.metric:last-child{
+      flex: 1;
 
-border:none;
+    }
 
-}
+    .card {
 
-.metric span:first-child{
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      padding: 30px;
+      border-radius: 22px;
+      border: 1px solid var(--card-border);
+      transition: background 0.3s ease, border-color 0.3s ease;
 
-color: var(--text-secondary);
-transition: color 0.3s ease;
+    }
 
-}
+    .metric {
 
-.metric span:last-child{
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--card-border);
+      transition: border-bottom 0.3s ease;
 
-color:#22c55e;
-font-weight:700;
+    }
 
-}
+    .metric:last-child {
 
-section{
+      border: none;
 
-padding:80px 8%;
+    }
 
-}
+    .metric span:first-child {
 
-.section-title{
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
 
-font-size:40px;
-margin-bottom:15px;
+    }
 
-}
+    .metric span:last-child {
 
-.section-sub{
+      color: #22c55e;
+      font-weight: 700;
 
-color: var(--text-secondary);
-margin-bottom:45px;
-max-width:800px;
-line-height:1.7;
-transition: color 0.3s ease;
+    }
 
-}
+    section {
 
-.grid{
+      padding: 80px 8%;
 
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-gap:28px;
+    }
 
-}
+    .section-title {
 
-.box{
+      font-size: 40px;
+      margin-bottom: 15px;
 
-background: var(--box-bg);
-padding:30px;
-border-radius:18px;
-transition: transform .35s, background 0.3s ease, border-color 0.3s ease;
-border:1px solid var(--box-border);
+    }
 
-}
+    .section-sub {
 
-.box:hover{
+      color: var(--text-secondary);
+      margin-bottom: 45px;
+      max-width: 800px;
+      line-height: 1.7;
+      transition: color 0.3s ease;
 
-transform:translateY(-8px);
-border-color: var(--box-hover-border);
+    }
 
-}
+    .grid {
 
-.box h3{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
 
-margin-bottom:15px;
-color:#22c55e;
+    }
 
-}
+    .box {
 
-.box p{
+      background: var(--box-bg);
+      padding: 30px;
+      border-radius: 18px;
+      transition: transform .35s, background 0.3s ease, border-color 0.3s ease;
+      border: 1px solid var(--box-border);
 
-color: var(--box-text);
-line-height:1.7;
-transition: color 0.3s ease;
+    }
 
-}
+    .box:hover {
 
-.timeline{
+      transform: translateY(-8px);
+      border-color: var(--box-hover-border);
 
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:30px;
+    }
 
-}
+    .box h3 {
 
-.step{
+      margin-bottom: 15px;
+      color: #22c55e;
 
-padding:28px;
-background: var(--step-bg);
-border-left:5px solid var(--step-border);
-border-radius:14px;
-transition: background 0.3s ease, border-left-color 0.3s ease;
+    }
 
-}
+    .box p {
 
-.step h3{
+      color: var(--box-text);
+      line-height: 1.7;
+      transition: color 0.3s ease;
 
-margin-bottom:12px;
+    }
 
-}
+    .timeline {
 
-.step ul{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
 
-margin-left:18px;
-line-height:1.8;
-color: var(--step-text);
-transition: color 0.3s ease;
+    }
 
-}
+    .step {
 
-.cta{
+      padding: 28px;
+      background: var(--step-bg);
+      border-left: 5px solid var(--step-border);
+      border-radius: 14px;
+      transition: background 0.3s ease, border-left-color 0.3s ease;
 
-text-align:center;
-padding:120px 8%;
+    }
 
-}
+    .step h3 {
 
-.cta h2{
+      margin-bottom: 12px;
 
-font-size:50px;
-margin-bottom:25px;
+    }
 
-}
+    .step ul {
 
-.cta p{
+      margin-left: 18px;
+      line-height: 1.8;
+      color: var(--step-text);
+      transition: color 0.3s ease;
 
-max-width:700px;
-margin:auto;
-color: var(--step-text);
-line-height:1.8;
-margin-bottom:35px;
-transition: color 0.3s ease;
+    }
 
-}
+    .cta {
 
-footer{
+      text-align: center;
+      padding: 120px 8%;
 
-padding:40px;
-text-align:center;
-color: var(--footer-text);
-border-top:1px solid var(--footer-border);
-transition: color 0.3s ease, border-top 0.3s ease;
+    }
 
-}
+    .cta h2 {
 
-.fade{
+      font-size: 50px;
+      margin-bottom: 25px;
 
-opacity:0;
-transform:translateY(50px);
-transition:1s;
+    }
 
-}
+    .cta p {
 
-.fade.show{
+      max-width: 700px;
+      margin: auto;
+      color: var(--step-text);
+      line-height: 1.8;
+      margin-bottom: 35px;
+      transition: color 0.3s ease;
 
-opacity:1;
-transform:translateY(0);
+    }
 
-}
+    footer {
 
-@media(max-width:900px){
+      padding: 40px;
+      text-align: center;
+      color: var(--footer-text);
+      border-top: 1px solid var(--footer-border);
+      transition: color 0.3s ease, border-top 0.3s ease;
 
-.hero{
+    }
 
-flex-direction:column;
+    .fade {
 
-}
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 1s;
 
-.hero-left h1{
+    }
 
-font-size:45px;
+    .fade.show {
 
-}
+      opacity: 1;
+      transform: translateY(0);
 
-nav ul{
+    }
 
-display:none;
+    @media(max-width:900px) {
 
-}
+      .hero {
 
-}
+        flex-direction: column;
 
-</style>
+      }
+
+      .hero-left h1 {
+
+        font-size: 45px;
+
+      }
+
+      nav ul {
+
+        display: none;
+
+      }
+
+    }
+  </style>
 </head>
 
 <body>
 
-<script>
-  // Immediately apply theme to avoid visual flash
-  if (localStorage.getItem('theme') === 'light') {
-    document.body.classList.add('light-theme');
-  }
-</script>
+  <div id="root"></div>
 
-<script>
-  window.wxOConfiguration = {
-    orchestrationID: "7190342aeba54df1b49d4dfccc03bfbf_83292fbb-0b4c-4231-985d-a8733fbe187e",
-    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
-    rootElementID: "root",
-    deploymentPlatform: "ibmcloud",
-    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/7190342aeba54df1b49d4dfccc03bfbf:83292fbb-0b4c-4231-985d-a8733fbe187e::",
-    chatOptions: {
-        agentId: "67660983-e2a4-4502-bdc8-5216683276e4", 
+  <script>
+    // Immediately apply theme to avoid visual flash
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light-theme');
     }
-  };
-  setTimeout(function () {
-    const script = document.createElement('script');
-    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
-    script.addEventListener('load', function () {
+  </script>
+
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID: "7190342aeba54df1b49d4dfccc03bfbf_83292fbb-0b4c-4231-985d-a8733fbe187e",
+      hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+      rootElementID: "root",
+      deploymentPlatform: "ibmcloud",
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/7190342aeba54df1b49d4dfccc03bfbf:83292fbb-0b4c-4231-985d-a8733fbe187e::",
+      chatOptions: {
+        agentId: "67660983-e2a4-4502-bdc8-5216683276e4",
+      }
+    };
+    setTimeout(function () {
+      const script = document.createElement('script');
+      script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+      script.addEventListener('load', function () {
         wxoLoader.init();
+      });
+      document.head.appendChild(script);
+    }, 0);                     
+  </script>
+
+  <nav>
+
+    <div class="logo">Investment Analyst AI</div>
+
+    <div class="nav-right">
+      <ul>
+
+        <li><a href="#features">Features</a></li>
+        <li><a href="#framework">Framework</a></li>
+        <li><a href="#risk">Risk</a></li>
+        <li><a href="#contact">Explore</a></li>
+
+      </ul>
+
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+        <!-- Sun Icon (visible in dark theme to toggle to light) -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="M4.93 4.93l1.41 1.41"></path>
+          <path d="M17.66 17.66l1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="M6.34 17.66l-1.41 1.41"></path>
+          <path d="M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon (visible in light theme to toggle to dark) -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>
+        AI Powered
+        <span class="gradient">Investment Research</span>
+        &
+        Financial Analysis
+      </h1>
+
+      <p>
+
+        The Investment Analyst AI is an intelligent financial research assistant that automates company analysis,
+        valuation, macroeconomic research, portfolio evaluation, and investment reporting using evidence-based
+        reasoning.
+
+      </p>
+
+      <div class="buttons">
+
+        <a href="#features" class="btn primary">Explore Agent</a>
+
+        <a href="#framework" class="btn secondary">Analytical Framework</a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="card">
+
+        <div class="metric">
+          <span>Fundamental Analysis</span>
+          <span>✓</span>
+        </div>
+
+        <div class="metric">
+          <span>Financial Statements</span>
+          <span>✓</span>
+        </div>
+
+        <div class="metric">
+          <span>Valuation Models</span>
+          <span>✓</span>
+        </div>
+
+        <div class="metric">
+          <span>Risk Assessment</span>
+          <span>✓</span>
+        </div>
+
+        <div class="metric">
+          <span>Portfolio Review</span>
+          <span>✓</span>
+        </div>
+
+        <div class="metric">
+          <span>Market Sentiment</span>
+          <span>✓</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="features">
+
+    <h2 class="section-title fade">Core Capabilities</h2>
+
+    <p class="section-sub fade">
+
+      Designed for institutional-quality investment research using structured financial analysis, transparent reasoning,
+      and evidence-backed conclusions.
+
+    </p>
+
+    <div class="grid">
+
+      <div class="box fade">
+        <h3>Company Analysis</h3>
+        <p>
+          Business models, competitive positioning, financial performance, and long-term growth evaluation.
+        </p>
+      </div>
+
+      <div class="box fade">
+        <h3>Financial Statements</h3>
+        <p>
+          Income Statement, Balance Sheet, Cash Flow analysis with trend identification across multiple years.
+        </p>
+      </div>
+
+      <div class="box fade">
+        <h3>Valuation</h3>
+        <p>
+          DCF guidance, Comparable Company Analysis, Relative Valuation, Historical Multiples, Margin of Safety.
+        </p>
+      </div>
+
+      <div class="box fade">
+        <h3>Portfolio Review</h3>
+        <p>
+          Sector allocation, diversification, concentration risk, beta exposure, growth vs value analysis.
+        </p>
+      </div>
+
+      <div class="box fade">
+        <h3>Risk Assessment</h3>
+        <p>
+          Business, Financial, Regulatory, Market, Operational, Currency, Liquidity and Execution Risks.
+        </p>
+      </div>
+
+      <div class="box fade">
+        <h3>News & Sentiment</h3>
+        <p>
+          Interpret market news, distinguish facts from speculation, and evaluate long-term financial implications.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="framework">
+
+    <h2 class="section-title fade">
+      Analytical Framework
+    </h2>
+
+    <p class="section-sub fade">
+
+      Every investment analysis follows a structured research methodology to ensure consistency and transparency.
+
+    </p>
+
+    <div class="timeline">
+
+      <div class="step fade">
+
+        <h3>1. Business Overview</h3>
+
+        <ul>
+
+          <li>Business Model</li>
+          <li>Revenue Sources</li>
+          <li>Competitive Position</li>
+          <li>Geographic Exposure</li>
+
+        </ul>
+
+      </div>
+
+      <div class="step fade">
+
+        <h3>2. Industry Analysis</h3>
+
+        <ul>
+
+          <li>Industry Growth</li>
+          <li>Competitive Landscape</li>
+          <li>Regulatory Factors</li>
+          <li>Market Trends</li>
+
+        </ul>
+
+      </div>
+
+      <div class="step fade">
+
+        <h3>3. Financial Analysis</h3>
+
+        <ul>
+
+          <li>Revenue Growth</li>
+          <li>Margins</li>
+          <li>Cash Flow</li>
+          <li>Debt & Liquidity</li>
+
+        </ul>
+
+      </div>
+
+      <div class="step fade">
+
+        <h3>4. Valuation</h3>
+
+        <ul>
+
+          <li>Relative Valuation</li>
+          <li>Historical Multiples</li>
+          <li>DCF Assumptions</li>
+          <li>Fair Value Discussion</li>
+
+        </ul>
+
+      </div>
+
+      <div class="step fade">
+
+        <h3>5. Risks</h3>
+
+        <ul>
+
+          <li>Business Risk</li>
+          <li>Execution Risk</li>
+          <li>Market Risk</li>
+          <li>Macroeconomic Risk</li>
+
+        </ul>
+
+      </div>
+
+      <div class="step fade">
+
+        <h3>6. Investment Summary</h3>
+
+        <ul>
+
+          <li>Bull Case</li>
+          <li>Bear Case</li>
+          <li>Base Case</li>
+          <li>Confidence Level</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="risk">
+
+    <h2 class="section-title fade">
+      Investment Philosophy
+    </h2>
+
+    <div class="grid">
+
+      <div class="box fade">
+
+        <h3>Evidence First</h3>
+
+        <p>
+
+          Every conclusion is backed by financial reasoning, calculations, assumptions, or supporting evidence.
+
+        </p>
+
+      </div>
+
+      <div class="box fade">
+
+        <h3>Balanced View</h3>
+
+        <p>
+
+          Every analysis discusses strengths, weaknesses, opportunities, risks, and uncertainties to avoid confirmation
+          bias.
+
+        </p>
+
+      </div>
+
+      <div class="box fade">
+
+        <h3>Transparency</h3>
+
+        <p>
+
+          Facts, assumptions, interpretations, and opinions are clearly separated to improve decision making.
+
+        </p>
+
+      </div>
+
+      <div class="box fade">
+
+        <h3>Ethics</h3>
+
+        <p>
+
+          The agent never guarantees returns or provides personalized financial advice. It supports research—not
+          investment decisions.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta" id="contact">
+
+    <h2 class="fade">
+      Professional Investment Intelligence
+    </h2>
+
+    <p class="fade">
+
+      Generate structured research reports, evaluate companies using institutional analysis frameworks, identify risks,
+      compare investment opportunities, and understand financial performance with explainable AI.
+
+    </p>
+
+    <a class="btn primary fade" href="#" id="launch-agent">
+      Launch Investment Analyst
+    </a>
+
+  </section>
+
+  <footer>
+
+    Investment Analyst AI • Evidence-Based Financial Research • Transparent Reasoning • Intelligent Analysis
+
+  </footer>
+
+  <script>
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+        }
+
+      });
+
+    }, { threshold: .15 });
+
+    document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+
+  </script>
+
+  <script>
+    // Handle theme toggling interactions
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
     });
-    document.head.appendChild(script);
-  }, 0);                     
-</script>
-
-<nav>
-
-<div class="logo">Investment Analyst AI</div>
-
-<div class="nav-right">
-<ul>
-
-<li><a href="#features">Features</a></li>
-<li><a href="#framework">Framework</a></li>
-<li><a href="#risk">Risk</a></li>
-<li><a href="#contact">Explore</a></li>
-
-</ul>
-
-<button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-  <!-- Sun Icon (visible in dark theme to toggle to light) -->
-  <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2"></path>
-    <path d="M12 20v2"></path>
-    <path d="M4.93 4.93l1.41 1.41"></path>
-    <path d="M17.66 17.66l1.41 1.41"></path>
-    <path d="M2 12h2"></path>
-    <path d="M20 12h2"></path>
-    <path d="M6.34 17.66l-1.41 1.41"></path>
-    <path d="M19.07 4.93l-1.41 1.41"></path>
-  </svg>
-  <!-- Moon Icon (visible in light theme to toggle to dark) -->
-  <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-  </svg>
-</button>
-</div>
-
-</nav>
-
-<section class="hero">
-
-<div class="hero-left">
-
-<h1>
-AI Powered
-<span class="gradient">Investment Research</span>
-&
-Financial Analysis
-</h1>
-
-<p>
-
-The Investment Analyst AI is an intelligent financial research assistant that automates company analysis, valuation, macroeconomic research, portfolio evaluation, and investment reporting using evidence-based reasoning.
-
-</p>
-
-<div class="buttons">
-
-<a href="#features" class="btn primary">Explore Agent</a>
-
-<a href="#framework" class="btn secondary">Analytical Framework</a>
-
-</div>
-
-</div>
-
-<div class="hero-right">
-
-<div class="card">
-
-<div class="metric">
-<span>Fundamental Analysis</span>
-<span>✓</span>
-</div>
-
-<div class="metric">
-<span>Financial Statements</span>
-<span>✓</span>
-</div>
-
-<div class="metric">
-<span>Valuation Models</span>
-<span>✓</span>
-</div>
-
-<div class="metric">
-<span>Risk Assessment</span>
-<span>✓</span>
-</div>
-
-<div class="metric">
-<span>Portfolio Review</span>
-<span>✓</span>
-</div>
-
-<div class="metric">
-<span>Market Sentiment</span>
-<span>✓</span>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="features">
-
-<h2 class="section-title fade">Core Capabilities</h2>
-
-<p class="section-sub fade">
-
-Designed for institutional-quality investment research using structured financial analysis, transparent reasoning, and evidence-backed conclusions.
-
-</p>
-
-<div class="grid">
-
-<div class="box fade">
-<h3>Company Analysis</h3>
-<p>
-Business models, competitive positioning, financial performance, and long-term growth evaluation.
-</p>
-</div>
-
-<div class="box fade">
-<h3>Financial Statements</h3>
-<p>
-Income Statement, Balance Sheet, Cash Flow analysis with trend identification across multiple years.
-</p>
-</div>
-
-<div class="box fade">
-<h3>Valuation</h3>
-<p>
-DCF guidance, Comparable Company Analysis, Relative Valuation, Historical Multiples, Margin of Safety.
-</p>
-</div>
-
-<div class="box fade">
-<h3>Portfolio Review</h3>
-<p>
-Sector allocation, diversification, concentration risk, beta exposure, growth vs value analysis.
-</p>
-</div>
-
-<div class="box fade">
-<h3>Risk Assessment</h3>
-<p>
-Business, Financial, Regulatory, Market, Operational, Currency, Liquidity and Execution Risks.
-</p>
-</div>
-
-<div class="box fade">
-<h3>News & Sentiment</h3>
-<p>
-Interpret market news, distinguish facts from speculation, and evaluate long-term financial implications.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<section id="framework">
-
-<h2 class="section-title fade">
-Analytical Framework
-</h2>
-
-<p class="section-sub fade">
-
-Every investment analysis follows a structured research methodology to ensure consistency and transparency.
-
-</p>
-
-<div class="timeline">
-
-<div class="step fade">
-
-<h3>1. Business Overview</h3>
-
-<ul>
-
-<li>Business Model</li>
-<li>Revenue Sources</li>
-<li>Competitive Position</li>
-<li>Geographic Exposure</li>
-
-</ul>
-
-</div>
-
-<div class="step fade">
-
-<h3>2. Industry Analysis</h3>
-
-<ul>
-
-<li>Industry Growth</li>
-<li>Competitive Landscape</li>
-<li>Regulatory Factors</li>
-<li>Market Trends</li>
-
-</ul>
-
-</div>
-
-<div class="step fade">
-
-<h3>3. Financial Analysis</h3>
-
-<ul>
-
-<li>Revenue Growth</li>
-<li>Margins</li>
-<li>Cash Flow</li>
-<li>Debt & Liquidity</li>
-
-</ul>
-
-</div>
-
-<div class="step fade">
-
-<h3>4. Valuation</h3>
-
-<ul>
-
-<li>Relative Valuation</li>
-<li>Historical Multiples</li>
-<li>DCF Assumptions</li>
-<li>Fair Value Discussion</li>
-
-</ul>
-
-</div>
-
-<div class="step fade">
-
-<h3>5. Risks</h3>
-
-<ul>
-
-<li>Business Risk</li>
-<li>Execution Risk</li>
-<li>Market Risk</li>
-<li>Macroeconomic Risk</li>
-
-</ul>
-
-</div>
-
-<div class="step fade">
-
-<h3>6. Investment Summary</h3>
-
-<ul>
-
-<li>Bull Case</li>
-<li>Bear Case</li>
-<li>Base Case</li>
-<li>Confidence Level</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="risk">
-
-<h2 class="section-title fade">
-Investment Philosophy
-</h2>
-
-<div class="grid">
-
-<div class="box fade">
-
-<h3>Evidence First</h3>
-
-<p>
-
-Every conclusion is backed by financial reasoning, calculations, assumptions, or supporting evidence.
-
-</p>
-
-</div>
-
-<div class="box fade">
-
-<h3>Balanced View</h3>
-
-<p>
-
-Every analysis discusses strengths, weaknesses, opportunities, risks, and uncertainties to avoid confirmation bias.
-
-</p>
-
-</div>
-
-<div class="box fade">
-
-<h3>Transparency</h3>
-
-<p>
-
-Facts, assumptions, interpretations, and opinions are clearly separated to improve decision making.
-
-</p>
-
-</div>
-
-<div class="box fade">
-
-<h3>Ethics</h3>
-
-<p>
-
-The agent never guarantees returns or provides personalized financial advice. It supports research—not investment decisions.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="cta" id="contact">
-
-<h2 class="fade">
-Professional Investment Intelligence
-</h2>
-
-<p class="fade">
-
-Generate structured research reports, evaluate companies using institutional analysis frameworks, identify risks, compare investment opportunities, and understand financial performance with explainable AI.
-
-</p>
-
-<a class="btn primary fade" href="#" id="launch-agent">
-Launch Investment Analyst
-</a>
-
-</section>
-
-<footer>
-
-Investment Analyst AI • Evidence-Based Financial Research • Transparent Reasoning • Intelligent Analysis
-
-</footer>
-
-<script>
-
-const observer=new IntersectionObserver(entries=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("show");
-
-}
-
-});
-
-},{threshold:.15});
-
-document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
-
-</script>
-
-<script>
-  // Handle theme toggling interactions
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    document.body.classList.toggle('light-theme');
-    localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
-  });
-</script>
+  </script>
 
 </body>
+
 </html>
