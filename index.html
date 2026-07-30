@@ -534,6 +534,27 @@ display:none;
   }
 </script>
 
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "7190342aeba54df1b49d4dfccc03bfbf_83292fbb-0b4c-4231-985d-a8733fbe187e",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/7190342aeba54df1b49d4dfccc03bfbf:83292fbb-0b4c-4231-985d-a8733fbe187e::",
+    chatOptions: {
+        agentId: "67660983-e2a4-4502-bdc8-5216683276e4", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
 <nav>
 
 <div class="logo">Investment Analyst AI</div>
@@ -913,53 +934,6 @@ document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
     document.body.classList.toggle('light-theme');
     localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
   });
-</script>
-
-<script>
-  window.wxOConfiguration = {
-    orchestrationID: "7190342aeba54df1b49d4dfccc03bfbf_83292fbb-0b4c-4231-985d-a8733fbe187e",
-    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
-    rootElementID: "root",
-    deploymentPlatform: "ibmcloud",
-    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/7190342aeba54df1b49d4dfccc03bfbf:83292fbb-0b4c-4231-985d-a8733fbe187e::",
-    chatOptions: {
-        agentId: "67660983-e2a4-4502-bdc8-5216683276e4", 
-        onLoad: function(instance) {
-            window.wxoChatInstance = instance;
-        }
-    }
-  };
-
-  // Trigger Watson Orchestrate chatbot window on button click
-  const launchBtn = document.getElementById('launch-agent');
-  if (launchBtn) {
-    launchBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (window.wxoChatInstance) {
-        window.wxoChatInstance.openWindow();
-      } else {
-        // Fallback: trigger click on the default widget launcher in the DOM if instance isn't ready
-        const fallbackLauncher = document.querySelector('.WxoChatLauncher__button') || 
-                                 document.querySelector('[class*="WxoChatLauncher"]') ||
-                                 document.querySelector('#WxoChatLauncher') ||
-                                 document.querySelector('[id*="launcher"]');
-        if (fallbackLauncher) {
-          fallbackLauncher.click();
-        } else {
-          console.warn("Watson Orchestrate chat instance is not loaded yet.");
-        }
-      }
-    });
-  }
-
-  setTimeout(function () {
-    const script = document.createElement('script');
-    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
-    script.addEventListener('load', function () {
-        wxoLoader.init();
-    });
-    document.head.appendChild(script);
-  }, 0);                     
 </script>
 
 </body>
