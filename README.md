@@ -14,6 +14,8 @@ The application provides a sleek, modern landing page interface to interact with
 *   **Portfolio Review:** Comprehensive assessment of asset diversification, concentration risks, beta exposure, and style factors.
 *   **Comprehensive Risk Assessment:** Evaluates business, financial, operational, regulatory, and macroeconomic risks.
 *   **News & Sentiment Interpretation:** Separates speculative noise from actionable, evidence-based financial data.
+*   **Quick-Start Prompts Library:** Filterable, one-click copyable research prompts with live ticker/company customization and `Copy & Launch` support.
+*   **Smart Agent Launcher & Status Notice:** Wired `Launch Investment Analyst` button with live widget connection status, retry support, and a dismissible notice when tracking protection or ad blockers block the assistant script.
 
 ---
 
