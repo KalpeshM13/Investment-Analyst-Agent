@@ -54,8 +54,39 @@ The agent operates under a strict, structured research framework:
 ```bash
 Investment Analyst/
 ├── IBM_InvestmentAgent.pptx  # Project presentation deck detailing the agent, implementation, and framework.
-└── index.html                # Main landing page containing UI structure, styles, and chatbot script loading.
+├── index.html                # Main landing page structure with CSP and referrer meta policies.
+├── styles.css                # External stylesheet extracted to avoid inline styles in markup.
+├── theme-init.js             # Synchronous, safe localStorage theme initializer (avoids theme flash).
+└── app.js                    # Strict-mode application logic and hardened Watsonx Orchestrate loader.
 ```
+
+---
+
+## 🔒 Security Hardening
+
+Built-in client-side hardening:
+*   **Content Security Policy (`<meta>`):** Eliminates `'unsafe-inline'` and `'unsafe-eval'` from `script-src`, blocks plugins (`object-src 'none'`), locks down `base-uri` and `form-action`, enables `upgrade-insecure-requests`, and allowlists only required Google Fonts and IBM watsonx Orchestrate domains.
+*   **Zero Inline Scripts/Styles:** All styles and application logic live in external files (`styles.css`, `theme-init.js`, `app.js`) wrapped in strict-mode IIFEs so internal state (`agentState`, `loadTimer`, helpers) is not exposed on `window`.
+*   **Origin-Validated Widget Loader:** `app.js` validates that the dynamically loaded `wxoLoader.js` URL uses `https:` and matches `https://au-syd.watson-orchestrate.cloud.ibm.com`, sets `referrerPolicy = 'no-referrer'`, and throttles retry clicks with an in-flight guard and cooldown.
+*   **Safe Storage, Clipboard & DOM Handling:** Wraps `localStorage` access in `try/catch` with an explicit `'light' | 'dark'` allowlist, replaces `innerHTML` with `replaceChildren()` + `textContent`, sanitizes and caps the ticker input (`maxlength="50"`), and reports clipboard failures accurately.
+*   **Referrer Policy:** Sets `strict-origin-when-cross-origin` globally and `no-referrer` on third-party font and widget script requests.
+
+### Recommended Server / CDN Headers
+Static hosting providers such as GitHub Pages do not let sites set custom HTTP response headers. If you deploy behind a reverse proxy, CDN, Netlify, Cloudflare Pages, or Vercel, also add:
+
+```http
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin
+```
+
+And include `frame-ancestors 'none';` inside your HTTP `Content-Security-Policy` header (browsers ignore `frame-ancestors` in `<meta>` tags).
+
+### IBM watsonx Orchestrate Notes
+*   The `orchestrationID`, `crn`, and `agentId` in `app.js` are public client-side embed identifiers—never place API keys or secrets in frontend code.
+*   If the agent is connected to private tools or sensitive user data, enable **RS256 JWT authentication** in watsonx Orchestrate (`Settings → Security`) using a backend server to sign short-lived tokens, and restrict allowed embed origins in IBM Cloud.
 
 ---
 
